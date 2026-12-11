@@ -1697,7 +1697,8 @@ moves_loop:  // When in check, search starts here
     // Adjust correction history if the best move is not a capture and
     // the error direction matches whether we are above/below bounds.
     if (!ss->inCheck && !(bestMove && pos.capture(bestMove))
-        && (bestValue > ss->staticEval) == bool(bestMove))
+        && (bestValue > ss->staticEval) == bool(bestMove)
+        && (!excludedMove || bestValue >= ss->staticEval))
     {
         auto bonus =
           std::clamp(int(bestValue - ss->staticEval) * depth * (bestMove ? 12 : 19) / 128,
