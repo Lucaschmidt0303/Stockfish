@@ -61,8 +61,8 @@ struct StateInfo {
     Bitboard           checkSquares[PIECE_TYPE_NB];
     Bitboard           threats[PIECE_TYPE_NB];
     Piece              capturedPiece;
+    Move               lastMove;
     int                repetition;
-    std::array<u8, 32> piecePlacement;
 };
 
 // This error should be used whenever a position is suspected to be unsupported
@@ -183,6 +183,8 @@ class Position {
     void compute_threats() const;
 
     // Other helpers
+    bool same_position(int distance, Move upcoming = Move::none()) const;
+
     template<bool ComputeRay = true>
     void update_piece_threats(Piece               pc,
                               bool                putPiece,
