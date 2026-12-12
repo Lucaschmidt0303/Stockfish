@@ -331,7 +331,12 @@ ExtMove* MovePicker::generate_and_score() {
         else  // Type == EVASIONS
         {
             if (pos.capture_stage(m))
-                m.value = PieceValue[capturedPiece] + (1 << 28);
+            {
+                // Keep captures first and order by victim value. The low 15 bits
+                // leave room for capture history to break ties between victims.
+                m.value = (1 << 28) + (PieceValue[capturedPiece] << 15)
+                        + capture_entry(*captureHistory, pos, move, pos.threats_by(ALL_PIECES));
+            }
             else
                 m.value = (*mainHist)[m.raw()] + (*ch0)[pc][to];
         }
