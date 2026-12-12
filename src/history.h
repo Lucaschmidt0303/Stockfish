@@ -165,6 +165,7 @@ enum CorrHistType {
 template<typename T, int D>
 struct CorrectionBundle {
     StatsEntry<T, D, true> pawn[2];  // Indexed by queen exists
+    StatsEntry<T, D, true> pawnOpponent;
     StatsEntry<T, D, true> minor;
     StatsEntry<T, D, true> nonPawnWhite;
     StatsEntry<T, D, true> nonPawnBlack;
@@ -172,6 +173,7 @@ struct CorrectionBundle {
     void fill(T val) {
         pawn[0]      = val;
         pawn[1]      = val;
+        pawnOpponent = val;
         minor        = val;
         nonPawnWhite = val;
         nonPawnBlack = val;
@@ -237,6 +239,13 @@ struct SharedHistories {
     }
     const auto& pawn_correction_entry(const Position& pos) const {
         return correctionHistory[pos.pawn_key() & sizeMinus1];
+    }
+
+    auto& pawn_opponent_correction_entry(const Position& pos) {
+        return correctionHistory[pos.pawn_opponent_key() & sizeMinus1].pawnOpponent;
+    }
+    const auto& pawn_opponent_correction_entry(const Position& pos) const {
+        return correctionHistory[pos.pawn_opponent_key() & sizeMinus1].pawnOpponent;
     }
 
     auto& minor_piece_correction_entry(const Position& pos) {

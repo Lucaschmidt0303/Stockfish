@@ -1136,6 +1136,10 @@ void Position::do_move(Move m, bool givesCheck, Dirties& dirties, const SharedHi
 
     sideToMove = ~sideToMove;
 
+    // The opponent in the child position is the player who just moved.
+    if (history)
+        prefetch(&history->pawn_opponent_correction_entry(*this));
+
     // Update king attacks used for fast check detection
     set_extra_bitboards();
 
